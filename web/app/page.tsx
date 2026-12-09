@@ -4,16 +4,18 @@ import {
   Clock,
   Code,
   FileSpreadsheet,
+  Globe,
   Landmark,
   Link2,
   MousePointerClick,
   Network,
+  Play,
   ScanSearch,
   ShieldCheck,
-  Sparkles,
   UserCheck,
   type LucideIcon,
 } from "lucide-react";
+import RiskTriage from "@/components/RiskTriage";
 
 const PORTFOLIO = "https://gunukim.com";
 const GITHUB = "https://github.com/karlananding";
@@ -22,7 +24,7 @@ const POSTER_SRC = "/videos/page2sheet-demo-poster.jpg";
 
 const badges: { icon: LucideIcon; label: string }[] = [
   { icon: Code, label: "Chrome Extension + Node/TypeScript" },
-  { icon: Sparkles, label: "Gemini Grounding" },
+  { icon: Globe, label: "Sitemap + Live Web Grounding" },
   { icon: Landmark, label: "Global Registry Verification" },
   { icon: UserCheck, label: "Human-in-the-Loop" },
 ];
@@ -70,38 +72,71 @@ function SectionHeading({ id, eyebrow, title, subtitle }: { id?: string; eyebrow
   );
 }
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-2 space-y-1.5 text-sm text-neutral-900">
+      {items.map((t) => (
+        <li key={t} className="flex gap-2">
+          <span aria-hidden className="text-accent">•</span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function DemoVideo() {
   return (
-    <figure id="demo" className="scroll-mt-24 overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
-      <div className="flex items-center gap-2 border-b border-neutral-300 bg-stone-100 px-3 py-2">
-        <span className="hidden gap-1 sm:flex" aria-hidden>
-          <span className="size-2.5 rounded-full border border-neutral-400 bg-white" />
-          <span className="size-2.5 rounded-full border border-neutral-400 bg-white" />
-          <span className="size-2.5 rounded-full border border-neutral-400 bg-white" />
+    <section id="demo" aria-labelledby="demo-title" className="scroll-mt-24 space-y-4">
+      {/* Callout header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-neutral-950 py-1.5 pr-3.5 pl-1.5 text-xs font-bold tracking-[0.12em] text-white shadow-sm">
+          <span className="inline-flex size-6 items-center justify-center rounded-full bg-accent-bright text-neutral-950">
+            <Play className="size-3.5 translate-x-px fill-current" aria-hidden />
+          </span>
+          <span id="demo-title">LIVE TEST DEMO (1:26)</span>
         </span>
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-black">
-          Page2Sheet demo · narrated walkthrough
-        </span>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-neutral-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-black">
-          <Clock className="size-3" aria-hidden /> 1:25
-        </span>
+        <p className="text-sm leading-relaxed text-neutral-900 sm:text-base">
+          Watch an unedited live test run: sitemap extraction, official registry verification, source highlighting, and
+          Google Sheets export.
+        </p>
       </div>
-      <video
-        className="block aspect-[1918/1028] w-full bg-neutral-950"
-        src={VIDEO_SRC}
-        poster={POSTER_SRC}
-        controls
-        playsInline
-        preload="metadata"
-        aria-label="Page2Sheet product demo: extracting, verifying, and exporting a vendor to Google Sheets"
-      >
-        Your browser can&apos;t play this video.{" "}
-        <a href={VIDEO_SRC} className="underline">
-          Download the demo (MP4)
-        </a>
-        .
-      </video>
-    </figure>
+
+      {/* Framed player */}
+      <figure className="rounded-2xl border-2 border-stone-300/90 bg-stone-900 p-1.5 shadow-xl">
+        <div className="flex items-center gap-2 px-2.5 pt-1 pb-2">
+          <span className="hidden gap-1.5 sm:flex" aria-hidden>
+            <span className="size-2.5 rounded-full bg-stone-600" />
+            <span className="size-2.5 rounded-full bg-stone-600" />
+            <span className="size-2.5 rounded-full bg-stone-600" />
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">
+            <span className="size-1.5 rounded-full bg-white" aria-hidden /> LIVE TEST
+          </span>
+          <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-stone-300">
+            page2sheet-demo.mp4 · Chrome extension → Google Sheets
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-stone-300">
+            <Clock className="size-3" aria-hidden /> 1:26
+          </span>
+        </div>
+        <video
+          className="block aspect-[1918/1028] w-full rounded-xl bg-black"
+          src={VIDEO_SRC}
+          poster={POSTER_SRC}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Page2Sheet live test demo: extracting, verifying, and exporting a vendor to Google Sheets"
+        >
+          Your browser can&apos;t play this video.{" "}
+          <a href={VIDEO_SRC} className="underline">
+            Download the demo (MP4)
+          </a>
+          .
+        </video>
+      </figure>
+    </section>
   );
 }
 
@@ -121,11 +156,14 @@ export default function Home() {
             <a href="#demo" className="hidden rounded-lg px-2.5 py-1.5 hover:bg-stone-100 sm:inline">
               Demo
             </a>
-            <a href="#why-hitl" className="hidden rounded-lg px-2.5 py-1.5 hover:bg-stone-100 sm:inline">
-              Why HITL
+            <a href="#risk-triage" className="hidden rounded-lg px-2.5 py-1.5 hover:bg-stone-100 md:inline">
+              Risk triage
             </a>
             <a href="#workflow" className="hidden rounded-lg px-2.5 py-1.5 hover:bg-stone-100 sm:inline">
               Workflow
+            </a>
+            <a href="#why-it-exists" className="hidden rounded-lg px-2.5 py-1.5 hover:bg-stone-100 md:inline">
+              Why HITL
             </a>
             <a
               href={PORTFOLIO}
@@ -138,122 +176,65 @@ export default function Home() {
       </header>
 
       <main id="top" className="mx-auto w-full max-w-6xl flex-1 space-y-16 px-4 py-8 sm:px-6 sm:py-12">
-        {/* Hero */}
-        <section className={`${card} p-5 sm:p-10`}>
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-ink">
-            <ScanSearch className="size-3.5" aria-hidden /> AI procurement tool · built by Gunu Kim
-          </p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-6xl">Page2Sheet</h1>
-          <p className="mt-3 max-w-3xl text-lg font-semibold text-neutral-950 sm:text-2xl">
-            Verified B2B Vendor &amp; Lead Intelligence, Straight to Google Sheets
-          </p>
-          <p className="mt-4 max-w-3xl leading-relaxed text-neutral-900">
-            Open any company website, click once, and Page2Sheet finds the contact details buried across subpages,
-            checks the company against official registries, links every value to its evidence, and logs one reviewed
-            row to your sourcing sheet.
-          </p>
+        {/* 1. Hero */}
+        <div className="space-y-8">
+          <section className={`${card} p-5 sm:p-10`}>
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-ink">
+              <ScanSearch className="size-3.5" aria-hidden /> AI procurement tool · built by Gunu Kim
+            </p>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-6xl">Page2Sheet</h1>
+            <p className="mt-3 max-w-3xl text-lg font-semibold text-neutral-950 sm:text-2xl">
+              Verified B2B Vendor &amp; Lead Intelligence, Straight to Google Sheets
+            </p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-neutral-900">
+              Open any company website, click once, and Page2Sheet finds the contact details buried across subpages,
+              checks the company against official registries, links every value to its evidence, and logs one reviewed
+              row to your sourcing sheet.
+            </p>
 
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Highlights">
-            {badges.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-stone-100 px-3 py-1 text-xs font-semibold text-black"
-              >
-                <Icon className="size-3.5 text-accent" aria-hidden /> {label}
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Highlights">
+              {badges.map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-stone-100 px-3 py-1 text-xs font-semibold text-black"
+                >
+                  <Icon className="size-3.5 text-accent" aria-hidden /> {label}
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-7">
-            <DemoVideo />
-          </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#demo" className={btnPrimary}>
+                <Play className="size-4 fill-current" aria-hidden /> Watch the live test
+              </a>
+              <a href="#risk-triage" className={btnSecondary}>
+                See risk triage <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                <Code className="size-4" aria-hidden /> GitHub
+              </a>
+            </div>
+          </section>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#why-hitl" className={btnPrimary}>
-              Why human-in-the-loop <ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a href="#workflow" className={btnSecondary}>
-              See the 4-step workflow
-            </a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-              <Code className="size-4" aria-hidden /> GitHub
-            </a>
-          </div>
-        </section>
+          {/* 2. Framed live test demo */}
+          <DemoVideo />
+        </div>
 
-        {/* Problem + intentional HITL */}
+        {/* 3. Legitimacy & risk triage */}
         <section className="space-y-6">
           <SectionHeading
-            id="why-hitl"
-            eyebrow="Why it exists"
-            title="Built from real purchasing work, with a human kept in the loop on purpose"
+            id="risk-triage"
+            eyebrow="Legitimacy & risk verification"
+            title="Legitimacy & Risk Triage: Three Real-World Outcomes"
+            subtitle="Before anything is saved, the Entity Resolution Gate proves a registry record belongs to this website's company, then sorts the vendor into one of three outcomes so procurement teams know exactly where human attention is needed."
           />
-          <div className="grid gap-5 lg:grid-cols-5">
-            <article className={`${card} p-6 lg:col-span-2`}>
-              <span className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-300 bg-stone-100 text-black">
-                <Clock className="size-5" aria-hidden />
-              </span>
-              <h3 className="mt-3 text-lg font-semibold text-black">The problem</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-900">
-                In purchasing and operations, qualifying a new vendor meant hours of the same manual routine: finding
-                candidates, hunting across About, Contact, FAQ and Privacy subpages for an email, a street address or
-                an MOQ, then separately checking whether the company is legitimate at all.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-900">
-                Each supplier took several browser tabs, a registry search and a copy-paste into a spreadsheet, and
-                none of it left a trail showing where each value came from.
-              </p>
-            </article>
-
-            <article className="rounded-2xl border-2 border-accent bg-amber-50 p-6 shadow-sm lg:col-span-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex size-9 items-center justify-center rounded-lg bg-neutral-950 text-white">
-                  <UserCheck className="size-5" aria-hidden />
-                </span>
-                <span className="rounded-full border border-accent bg-white px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-ink">
-                  Key differentiator
-                </span>
-              </div>
-              <h3 className="mt-3 text-lg font-semibold text-black sm:text-xl">Intentional HITL design</h3>
-              <p className="mt-2 leading-relaxed text-neutral-950">
-                End-to-end vendor scraping could be fully automated. Page2Sheet deliberately doesn&apos;t, because{" "}
-                <strong>vendor selection is a sensitive, high-stakes business decision</strong>: the wrong supplier
-                means lost deposits, missed shipments or a compliance problem.
-              </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-neutral-300 bg-white p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-black">Automated</p>
-                  <ul className="mt-2 space-y-1.5 text-sm text-neutral-900">
-                    {["Multi-page extraction", "Registry cross-checking", "Citation links for every field"].map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <span aria-hidden className="text-accent">•</span>
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-xl border border-neutral-300 bg-white p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-black">Kept human</p>
-                  <ul className="mt-2 space-y-1.5 text-sm text-neutral-900">
-                    {["Fast, transparent review of each value", "Edits before anything is saved", "The final save to the pipeline"].map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <span aria-hidden className="text-accent">•</span>
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <p className="mt-4 flex items-start gap-2 text-sm text-neutral-950">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                The repetitive research is automated, and a person still signs off on every row that enters the
-                sourcing pipeline.
-              </p>
-            </article>
-          </div>
+          <RiskTriage />
+          <p className="text-xs text-neutral-800">
+            Review cards are illustrative previews of the extension UI with fictional companies and domains.
+          </p>
         </section>
 
-        {/* Workflow */}
+        {/* 4. Workflow */}
         <section className="space-y-6">
           <SectionHeading
             id="workflow"
@@ -287,20 +268,80 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* Closing CTA */}
-        <section className={`${card} flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8`}>
-          <div>
-            <h2 className="text-xl font-bold text-black">More operations-driven AI tools</h2>
-            <p className="mt-1 text-sm text-neutral-900">
-              PO Lens, Statement Lens and the grounded AI assistant live on Gunu Kim&apos;s portfolio hub.
-            </p>
+        {/* 5. Bottom story: why it exists + intentional HITL */}
+        <section className="space-y-6">
+          <SectionHeading
+            id="why-it-exists"
+            eyebrow="Why it exists"
+            title="Built from real purchasing work, with a human kept in the loop on purpose"
+          />
+          <div className="grid gap-5 lg:grid-cols-5">
+            <article className={`${card} p-6 lg:col-span-2`}>
+              <span className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-300 bg-stone-100 text-black">
+                <Clock className="size-5" aria-hidden />
+              </span>
+              <h3 className="mt-3 text-lg font-semibold text-black">Why it exists</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-900">
+                In B2B purchasing and operations, qualifying a new vendor meant hours of the same manual routine:
+                finding candidates, hunting across About, Contact, FAQ and Privacy subpages for an email, a street
+                address or an MOQ, then separately checking whether the company is legitimate at all.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-900">
+                Each supplier took several browser tabs, a registry search and a copy-paste into a spreadsheet, and
+                none of it left a trail showing where each value came from.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border-2 border-accent bg-amber-50 p-6 shadow-sm lg:col-span-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex size-9 items-center justify-center rounded-lg bg-neutral-950 text-white">
+                  <UserCheck className="size-5" aria-hidden />
+                </span>
+                <span className="rounded-full border border-accent bg-white px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-ink">
+                  Key differentiator
+                </span>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold text-black sm:text-xl">Intentional HITL design</h3>
+              <p className="mt-2 leading-relaxed text-neutral-950">
+                End-to-end vendor scraping could be fully automated. Page2Sheet deliberately doesn&apos;t, because{" "}
+                <strong>vendor selection is a sensitive, high-stakes business decision</strong>: the wrong supplier
+                means lost deposits, missed shipments or a compliance problem.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-neutral-300 bg-white p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-black">Automated</p>
+                  <Bullets items={["Multi-page extraction", "Registry cross-checking", "Citation links for every field"]} />
+                </div>
+                <div className="rounded-xl border border-neutral-300 bg-white p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-black">Kept human</p>
+                  <Bullets
+                    items={["Fast, transparent review of each value", "Edits before anything is saved", "The final save to the pipeline"]}
+                  />
+                </div>
+              </div>
+              <p className="mt-4 flex items-start gap-2 text-sm text-neutral-950">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+                The repetitive research is automated, and a person still signs off on every row that enters the
+                sourcing pipeline.
+              </p>
+            </article>
           </div>
-          <a href={PORTFOLIO} className={btnPrimary}>
-            Visit gunukim.com <Link2 className="size-4" aria-hidden />
-          </a>
+
+          <div className={`${card} flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8`}>
+            <div>
+              <h2 className="text-xl font-bold text-black">More operations-driven AI tools</h2>
+              <p className="mt-1 text-sm text-neutral-900">
+                PO Lens, Statement Lens and the grounded AI assistant live on Gunu Kim&apos;s portfolio hub.
+              </p>
+            </div>
+            <a href={PORTFOLIO} className={btnPrimary}>
+              Visit gunukim.com <Link2 className="size-4" aria-hidden />
+            </a>
+          </div>
         </section>
       </main>
 
+      {/* 6. Footer */}
       <footer className="border-t border-neutral-300 bg-card">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
