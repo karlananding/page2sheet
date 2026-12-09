@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Warm-white executive palette (light only), shared with gunukim.com,
+ * Statement Lens and Paradox Maker. Text is near-black for legibility;
+ * amber is reserved for icons, dots, and tinted fills.
+ */
+:root {
+  color-scheme: light;
+  --background: #faf9f6; /* alabaster page */
+  --card: #ffffff;
+  --subtle: #f5f5f4;
+  --border: #d4d4d4;
+  --foreground: #0a0a0a;
+  --muted: #262626;
+  --accent: #b45309; /* amber-700 */
+  --accent-bright: #f59e0b; /* amber-500 */
+  --accent-soft: #fef3c7; /* amber-100 */
+  --accent-ink: #92400e; /* amber-800 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

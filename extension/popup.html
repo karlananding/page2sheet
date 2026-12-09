@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page2Sheet</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="24" height="24" />
+        <span class="brand-name">Page2Sheet</span>
+      </div>
+      <span id="server-status" class="server-status" title="Local API status">
+        <span class="dot"></span><span class="label">Checking…</span>
+      </span>
+    </header>
+
+    <!-- Step 1: Configuration -->
+    <main id="view-config" class="view">
+      <div class="step-label"><span class="step-num">1</span> Configure</div>
+
+      <label class="field-label" for="preset">Preset</label>
+      <select id="preset" class="select"></select>
+
+      <label class="field-label" for="new-field">Extraction fields</label>
+      <div id="chips" class="chips" aria-live="polite"></div>
+      <form id="add-field-form" class="add-row" autocomplete="off">
+        <input id="new-field" class="input" type="text" placeholder="+ Add field" maxlength="60" />
+        <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+      </form>
+
+      <label class="field-label" for="criteria">Evaluation criteria</label>
+      <input id="criteria" class="input" type="text" placeholder="e.g. US-based supplier with reasonable MOQ" />
+
+      <p id="config-error" class="error" hidden></p>
+
+      <button id="extract-btn" class="btn btn-primary btn-block">Extract &amp; Evaluate Page</button>
+    </main>
+
+    <!-- Step 2: Review -->
+    <main id="view-review" class="view" hidden>
+      <div class="step-label"><span class="step-num">2</span> Review &amp; verify</div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-title">Reading page &amp; evaluating…</p>
+        <p class="loading-sub">Checking related site pages, then extracting grounded facts only.</p>
+      </div>
+
+      <div id="review-content" hidden>
+        <!-- Shown when an unsaved draft was restored after the popup closed -->
+        <div id="draft-banner" class="draft-banner" role="status" hidden>
+          <div class="draft-text">
+            <span id="draft-title" class="draft-title"></span>
+            <span id="draft-sub" class="draft-sub"></span>
+          </div>
+          <div class="draft-actions">
+            <button id="draft-extract-btn" type="button" class="btn btn-secondary btn-sm" hidden>Extract Current Tab Instead</button>
+            <button id="draft-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="source">
+          <div id="source-title" class="source-title"></div>
+          <div id="source-url" class="source-url"></div>
+        </div>
+
+        <div class="fit-row">
+          <span class="field-label inline">Fit rating</span>
+          <span id="fit-badge" class="badge"></span>
+          <select id="fit-select" class="select select-sm" aria-label="Change fit rating">
+            <option>High Fit</option>
+            <option>Medium Fit</option>
+            <option>Low Fit</option>
+          </select>
+        </div>
+
+        <div id="extracted-fields" class="extracted"></div>
+
+        <label class="field-label" for="rationale">Rationale</label>
+        <textarea id="rationale" class="input textarea" rows="3"></textarea>
+
+        <!-- Company Legitimacy & Risk Check -->
+        <section class="verify" aria-labelledby="verify-heading">
+          <div class="verify-head">
+            <span id="verify-heading" class="field-label inline">Legitimacy &amp; risk</span>
+            <button id="verify-btn" type="button" class="btn btn-ghost btn-sm recheck-btn" title="Run the check again (e.g. after editing Company Name or Location)" hidden>↻ Re-check</button>
+          </div>
+          <p class="verify-hint" id="verify-hint">Runs automatically after extraction: US and local company registries, domain age and scam reports.</p>
+
+          <div id="verify-loading" class="verify-loading" hidden>
+            <div class="spinner spinner-sm" aria-hidden="true"></div>
+            <span>Searching registries and reports…</span>
+          </div>
+
+          <div id="verify-card" class="verify-card" hidden>
+            <div class="verify-row">
+              <span id="verify-badge" class="badge"></span>
+              <span id="verify-country" class="verify-country"></span>
+            </div>
+            <dl class="verify-facts">
+              <dt>Domain age</dt><dd id="verify-age"></dd>
+              <dt>US check</dt><dd id="verify-us"></dd>
+              <dt>Local check</dt><dd id="verify-local"></dd>
+              <dt>Entity match</dt><dd id="verify-entity"></dd>
+            </dl>
+            <div id="verify-flags-wrap" hidden>
+              <div class="verify-subhead">Red flags</div>
+              <ul id="verify-flags" class="verify-flags"></ul>
+            </div>
+            <div id="verify-grounding-wrap" hidden>
+              <div class="verify-subhead neutral">Cross-check with official records</div>
+              <ul id="verify-grounding" class="verify-grounding"></ul>
+            </div>
+            <div id="verify-enriched-wrap" class="verify-enriched" hidden></div>
+            <div class="verify-links" id="verify-links"></div>
+            <div id="verify-sources-wrap" class="verify-sources" hidden>
+              Sources: <span id="verify-sources"></span>
+            </div>
+          </div>
+          <p id="verify-error" class="error" hidden></p>
+        </section>
+      </div>
+
+      <p id="review-error" class="error" hidden></p>
+      <p id="save-success" class="success" hidden></p>
+
+      <div class="actions">
+        <button id="back-btn" class="btn btn-ghost">Back / Reset</button>
+        <button id="save-btn" class="btn btn-primary" disabled>Save to Google Sheet</button>
+      </div>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
