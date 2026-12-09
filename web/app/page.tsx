@@ -6,7 +6,6 @@ import {
   FileSpreadsheet,
   Globe,
   Landmark,
-  Link2,
   MousePointerClick,
   Network,
   Play,
@@ -326,35 +325,13 @@ export default function Home() {
               </p>
             </article>
           </div>
-
-          <div className={`${card} flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8`}>
-            <div>
-              <h2 className="text-xl font-bold text-black">More operations-driven AI tools</h2>
-              <p className="mt-1 text-sm text-neutral-900">
-                PO Lens, Statement Lens and the grounded AI assistant live on Gunu Kim&apos;s portfolio hub.
-              </p>
-            </div>
-            <a href={PORTFOLIO} className={btnPrimary}>
-              Visit gunukim.com <Link2 className="size-4" aria-hidden />
-            </a>
-          </div>
         </section>
       </main>
 
       {/* 6. Footer */}
       <footer className="border-t border-neutral-300 bg-card">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-semibold text-black">Page2Sheet · designed and built by Gunu Kim</p>
-            <div className="flex flex-wrap gap-2">
-              <a href={PORTFOLIO} className={btnSecondary}>
-                gunukim.com <ArrowUpRight className="size-4" aria-hidden />
-              </a>
-              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-                <Code className="size-4" aria-hidden /> GitHub
-              </a>
-            </div>
-          </div>
+          <p className="font-semibold text-black">Page2Sheet · designed and built by Gunu Kim</p>
           <p className="max-w-4xl text-xs leading-relaxed text-neutral-800">
             Disclaimer: the public company websites shown in the demo video and the <code>.example</code> scenarios in
             the risk triage section are for illustrative demonstration purposes only. They imply no affiliation,
