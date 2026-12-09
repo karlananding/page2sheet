@@ -356,10 +356,11 @@ export default function Home() {
             </div>
           </div>
           <p className="max-w-4xl text-xs leading-relaxed text-neutral-800">
-            Disclaimer: public corporate websites, registry records and company names shown in the demo are for
-            illustrative purposes only. They imply no affiliation, endorsement or assessment of those businesses, and
-            Page2Sheet&apos;s legitimacy status is a research aid, not legal or financial advice.
+            Disclaimer: the public company websites shown in the demo video and the <code>.example</code> scenarios in
+            the risk triage section are for illustrative demonstration purposes only. They imply no affiliation,
+            endorsement or assessment of any business and do not constitute legal, financial, or procurement advice.
           </p>
+          <p className="text-xs font-medium text-neutral-800">© 2026 Gunu Kim</p>
         </div>
       </footer>
     </>
